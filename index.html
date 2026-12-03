@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Pembuat kebijakan privasi game Android dari Inpoin Labs. Ekspor HTML untuk GitHub Pages.">
+<title>Generator Kebijakan Privasi · Inpoin Labs</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #17162b;
+    --muted: #5c6073;
+    --line: #e3e4ee;
+    --page: #f5f5fa;
+    --paper: #fff;
+    --violet: #5038c6;
+    --violet-dark: #3e28a2;
+    --violet-light: #eee9ff;
+    --radius: 16px;
+    --sans: Inter, "Segoe UI", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.55 var(--sans); }
+  h1, h2, h3, p { margin: 0; }
+  a { color: var(--violet-dark); text-underline-offset: 3px; }
+  button, input, select, textarea { font: inherit; }
+  button { cursor: pointer; }
+  :is(button, a, input, select, textarea, summary):focus-visible { outline: 3px solid #7961ef; outline-offset: 3px; }
+  .shell { width: min(1192px, calc(100% - 64px)); margin-inline: auto; }
+  .top { background: #18152d; color: #fff; }
+  .topbar { min-height: 66px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 11px; font-size: 1rem; font-weight: 750; letter-spacing: -.025em; }
+  .brand-mark { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: #7a61f1; }
+  .shield { width: 13px; height: 16px; border: 2px solid currentColor; border-radius: 3px 3px 7px 7px; position: relative; }
+  .shield::after { content: ""; position: absolute; top: 3px; left: 3px; width: 4px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+  .topbar a { color: #e3ddff; font-size: .875rem; font-weight: 650; white-space: nowrap; }
+  .hero {
+    background:
+      radial-gradient(ellipse closest-side at 87% 10%, #4b347b 0, transparent 125%),
+      radial-gradient(ellipse at 65% -130%, #30265e 0, transparent 77%),
+      #211a3b;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid #383050;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 51%;
+    opacity: .23;
+    pointer-events: none;
+    background-image: linear-gradient(90deg, #bca8ff40 1px, transparent 1px), linear-gradient(#bca8ff40 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: linear-gradient(90deg, transparent, #000);
+  }
+  .hero .shell { position: relative; z-index: 1; padding-block: 40px 45px; }
+  .platform { margin-bottom: 7px; color: #d4c7ff; font-size: .875rem; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
+  .hero h1 { font-size: clamp(2rem, 4.6vw, 3.5rem); line-height: 1.08; letter-spacing: -.06em; text-wrap: balance; }
+  .hero p:last-child { color: #e2dbf3; max-width: 59ch; margin-top: 14px; }
+  .workspace { display: grid; align-items: start; grid-template-columns: minmax(0, 1fr) minmax(340px, .9fr); gap: 23px; padding-block: 28px 42px; }
+  .form-stack { display: grid; gap: 16px; min-width: 0; }
+  .card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: 0 3px 12px #26175108; min-width: 0; }
+  .group { margin: 0; padding: 22px 23px 24px; }
+  .group h2, .preview-top h2 { font-size: 1.19rem; line-height: 1.25; letter-spacing: -.025em; }
+  .group-intro { color: var(--muted); margin-top: 5px; margin-bottom: 15px; font-size: .9rem; }
+  .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 13px; }
+  .fields { display: grid; gap: 15px; }
+  .field { display: grid; gap: 5px; align-content: start; min-width: 0; }
+  .wide { grid-column: 1 / -1; }
+  .field label, .localized label, .check > span { font-size: .9rem; font-weight: 680; }
+  .optional { color: var(--muted); font-size: .81rem; font-weight: 450; }
+  .hint { color: var(--muted); font-size: .84rem; line-height: 1.42; overflow-wrap: anywhere; }
+  :is(input:not([type="checkbox"]), select, textarea) { color: var(--ink); background: #fff; border: 1px solid #d1d2e2; border-radius: 9px; width: 100%; padding: 9px 11px; min-height: 44px; min-width: 0; }
+  :is(input, textarea)::placeholder { color: #6b6b7f; }
+  input[type="date"] { min-width: 0; }
+  .field select {
+    appearance: none; padding-right: 34px;
+    background: linear-gradient(45deg, transparent 50%, #62627b 50%) calc(100% - 16px) 50% / 5px 5px no-repeat,
+                linear-gradient(135deg, #62627b 50%, transparent 50%) calc(100% - 11px) 50% / 5px 5px no-repeat, #fff;
+  }
+  textarea { resize: vertical; min-height: 74px; }
+  .check { display: flex; align-items: flex-start; gap: 9px; cursor: pointer; }
+  .check input { width: 18px; height: 18px; flex: 0 0 18px; margin: 3px 0 0; accent-color: var(--violet); }
+  .check + .hint { margin: -11px 0 0 27px; }
+  .subgroup { border-left: 2px solid #ded4ff; padding-left: 13px; display: grid; gap: 14px; }
+  .localized { display: grid; gap: 7px; }
+  .localized .hint { margin-top: -2px; }
+  .lang-row { display: grid; gap: 5px; }
+  .lang-row label[data-translation] { color: #493690; }
+  .language { margin-top: 1px; padding: 0; padding-top: 13px; border: 0; border-top: 1px solid var(--line); }
+  .language legend { float: left; width: 100%; margin-bottom: 8px; padding: 0; font-size: .9rem; font-weight: 680; }
+  .segments { display: flex; gap: 3px; flex-wrap: wrap; border: 1px solid var(--line); padding: 3px; background: #f4f3fa; border-radius: 10px; }
+  .segments label { cursor: pointer; flex: 1 0 auto; position: relative; color: var(--muted); text-align: center; }
+  .segments input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .segments span { display: block; min-height: 36px; padding: 7px 8px; border-radius: 7px; font-size: .9rem; font-weight: 650; }
+  .segments input:checked + span { background: #fff; color: var(--violet-dark); box-shadow: 0 0 0 1px #e2ddf7, 0 1px 3px #2b145a12; }
+  .segments input:focus-visible + span { outline: 3px solid #7961ef; }
+  .preview { position: sticky; top: 18px; display: grid; gap: 0; overflow: hidden; }
+  .preview-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 7px; padding: 18px 18px 15px; }
+  .pill { border-radius: 999px; color: #513e8a; background: var(--violet-light); padding: 4px 9px; font-size: .8rem; line-height: 1.4; font-weight: 700; }
+  .pill[data-ready="true"] { color: #18563c; background: #e0f5ea; }
+  .paper-wrap { padding: 13px; background: #f2f0f9; border-block: 1px solid #e7e3f1; }
+  .paper { overflow: auto; max-height: min(51vh, 540px); min-height: 270px; background: #fff; border: 1px solid #e2ddec; border-radius: 10px; box-shadow: 0 2px 13px #23174209; }
+  .policy { padding: 23px 23px 25px; overflow-wrap: anywhere; }
+  .policy + .policy { border-top: 1px solid var(--line); }
+  .policy :is(h2, h3) { color: #211b37; line-height: 1.24; }
+  .policy > h2 { font-size: clamp(1.54rem, 3vw, 2.2rem); letter-spacing: -.055em; }
+  .policy h3 { font-size: 1rem; letter-spacing: -.018em; margin: 16px 0 5px; }
+  .policy p { color: #363448; font-size: .94rem; white-space: pre-line; }
+  .policy p + p { margin-top: 7px; }
+  .policy p.meta { margin: 6px 0 15px; color: var(--muted); font-size: .84rem; }
+  .policy .missing { color: #624f88; background: #f7f3ff; border-radius: 6px; padding: 7px 9px; }
+  .preview-footer { padding: 16px 18px 15px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .button { border: 1px solid #dbd4ee; border-radius: 9px; min-height: 44px; padding: 9px 12px; font-size: .89rem; font-weight: 720; background: #fff; color: var(--violet-dark); }
+  .button:hover { background: #f5f2ff; }
+  .primary { flex: 1 0 auto; color: #fff; border-color: var(--violet); background: var(--violet); box-shadow: 0 1px 2px #2e1c7040; }
+  .primary:hover { background: var(--violet-dark); }
+  .filename { display: block; overflow-wrap: anywhere; color: var(--muted); margin-top: 9px; font-size: .82rem; }
+  .notice { min-height: 1.5em; color: var(--violet-dark); font-size: .86rem; font-weight: 625; }
+  .notice:not(:empty) { margin-top: 5px; }
+  .notice[data-error="true"] { color: #9d253b; }
+  .footer { grid-column: 1 / -1; background: #eeebf9; border: 1px solid #e1d9f5; border-radius: var(--radius); padding: 18px 23px; }
+  .footer summary { font-weight: 740; color: #392877; cursor: pointer; }
+  .footer p, .footer ol { margin-top: 9px; }
+  .footer ol { padding-left: 23px; }
+  .footer li + li { margin-top: 6px; }
+  .footer .sources { color: var(--muted); font-size: .875rem; }
+  code { overflow-wrap: anywhere; }
+  .was-validated :is(input, textarea, select):invalid { border-color: #b13f55; }
+  @media (max-width: 800px) {
+    .shell { width: min(635px, calc(100% - 36px)); }
+    .workspace { grid-template-columns: minmax(0, 1fr); }
+    .preview { position: static; }
+    .paper { max-height: 420px; }
+  }
+  @media (max-width: 415px) {
+    .shell { width: calc(100% - 24px); }
+    .group { padding-inline: 15px; }
+    .field-grid { grid-template-columns: minmax(0, 1fr); }
+    .hero .shell { padding-block: 32px; }
+    .policy { padding-inline: 16px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="shell topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><span class="shield"></span></span>Inpoin Labs</div>
+    <a href="#panduan" id="guide-link">Panduan GitHub Pages</a>
+  </div>
+</header>
+<div class="hero">
+  <div class="shell">
+    <p class="platform">Android · Google Play</p>
+    <h1>Generator Kebijakan Privasi</h1>
+    <p>Isi praktik data game Anda, tinjau kebijakannya, lalu unduh halaman HTML untuk diterbitkan.</p>
+  </div>
+</div>
+<main class="shell workspace">
+  <form class="form-stack" id="policy-form" novalidate>
+    <section class="card group" aria-labelledby="identity-title">
+      <h2 id="identity-title">Identitas game</h2>
+      <p class="group-intro">Gunakan nama game dan developer yang tercantum di Google Play.</p>
+      <div class="field-grid">
+        <div class="field">
+          <label for="game">Nama game</label>
+          <input id="game" name="game" placeholder="Traffic Jam Puzzle" maxlength="120" required>
+        </div>
+        <div class="field">
+          <label for="developer">Nama developer</label>
+          <input id="developer" name="developer" value="Inpoin Labs" maxlength="120" required>
+        </div>
+        <div class="field wide">
+          <label for="email">Email kontak privasi</label>
+          <input id="email" name="email" type="email" placeholder="privasi@domain-anda.com" autocomplete="email" maxlength="254" required>
+          <small class="hint">Alamat ini akan tampil di kebijakan yang diterbitkan.</small>
+        </div>
+        <div class="field">
+          <label for="package-id">Nama paket <span class="optional">opsional</span></label>
+          <input id="package-id" name="packageID" placeholder="com.InpoinLabs.NamaGame" autocapitalize="off" spellcheck="false" maxlength="170" pattern="[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+" title="Contoh nama paket: com.InpoinLabs.NamaGame">
+        </div>
+        <div class="field">
+          <label for="effective">Tanggal berlaku</label>
+          <input id="effective" name="effective" type="date" min="1900-01-01" max="9999-12-31" required>
+        </div>
+        <fieldset class="language wide">
+          <legend>Bahasa kebijakan</legend>
+          <div class="segments">
+            <label><input type="radio" name="language" value="en" checked><span>English</span></label>
+            <label><input type="radio" name="language" value="id"><span>Indonesia</span></label>
+            <label><input type="radio" name="language" value="both"><span>Dwibahasa</span></label>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+    <section class="card group" aria-labelledby="data-title">
+      <h2 id="data-title">Praktik data</h2>
+      <p class="group-intro">Periksa juga apa yang dilakukan SDK iklan, analitik, laporan crash, dan layanan game yang dipakai.</p>
+      <div class="fields">
+        <div class="field">
+          <label for="handling">Apa yang dilakukan game dengan data pengguna?</label>
+          <select id="handling" name="handling" required>
+            <option value="">Pilih praktik yang sesuai</option>
+            <option value="none">Tidak mengakses atau mengumpulkan data pengguna</option>
+            <option value="local">Memproses data pengguna hanya di perangkat</option>
+            <option value="online">Mengirim data pengguna dari perangkat</option>
+          </select>
+        </div>
+        <div class="subgroup" id="data-details" hidden>
+          <div class="localized" data-key="data" data-needed data-label="Jenis data dan tujuan penggunaan" data-help="Sebutkan data yang diakses, dikumpulkan, atau digunakan, termasuk data sensitif, izin perangkat, dan tujuan pemrosesan."></div>
+        </div>
+        <div class="subgroup" id="sharing-details" hidden>
+          <div class="field">
+            <label for="sharing">Apakah pihak lain menerima data?</label>
+            <select id="sharing" name="sharing">
+              <option value="">Pilih praktik berbagi data</option>
+              <option value="no">Tidak</option>
+              <option value="yes">Ya, termasuk layanan pihak ketiga</option>
+            </select>
+          </div>
+          <div id="recipient-details" class="fields" hidden>
+            <div class="localized" data-key="recipients" data-needed data-label="Penerima, jenis data, dan tujuan berbagi" data-help="Sebutkan tiap pihak yang menerima data (misalnya jaringan iklan atau penyedia cloud), data yang diterima, dan alasannya."></div>
+            <div class="field">
+              <label for="providers">Tautan privasi pihak ketiga <span class="optional">opsional</span></label>
+              <textarea id="providers" name="providers" maxlength="2500" spellcheck="false" placeholder="Nama layanan | https://domain-layanan.com/privacy" aria-describedby="providers-hint"></textarea>
+              <small id="providers-hint" class="hint">Masukkan satu layanan per baris dengan format di atas.</small>
+            </div>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" name="progress"><span>Game menyimpan progres atau pengaturan di perangkat</span></label>
+        <small class="hint">Jika data dicadangkan atau disinkronkan ke cloud, jelaskan di bagian jenis data.</small>
+        <div class="localized" data-key="security" data-needed data-label="Pengamanan data" data-help="Jelaskan perlindungan yang benar-benar digunakan, termasuk saat mengirim atau menyimpan data. Jika relevan, jelaskan cara Anda melindungi komunikasi dukungan."></div>
+        <div class="localized" data-key="retention" data-needed data-label="Retensi dan penghapusan data" data-help="Jelaskan data yang disimpan, lama penyimpanannya, cara menghapus atau meminta penghapusan, serta apa yang tetap disimpan dan alasannya. Cantumkan juga retensi komunikasi dukungan jika berlaku."></div>
+      </div>
+    </section>
+    <section class="card group" aria-labelledby="account-title">
+      <h2 id="account-title">Akun dan audiens</h2>
+      <p class="group-intro">Tambahkan ketentuan yang berlaku untuk pemain game Anda.</p>
+      <div class="fields">
+        <label class="check"><input type="checkbox" id="accounts" name="accounts"><span>Pemain dapat membuat akun dari dalam game</span></label>
+        <div class="subgroup" id="account-details" hidden>
+          <div class="localized" data-key="deletion" data-needed data-label="Cara menghapus akun dari dalam game" data-help="Jelaskan menu atau langkah yang benar-benar tersedia untuk menghapus akun beserta data yang terkait."></div>
+          <div class="field">
+            <label for="deletion-url">URL permintaan penghapusan akun</label>
+            <input id="deletion-url" name="deletionUrl" type="url" spellcheck="false" maxlength="500" placeholder="https://domain-anda.com/hapus-akun" aria-describedby="deletion-url-hint">
+            <small id="deletion-url-hint" class="hint">Gunakan halaman publik tempat pemain bisa memulai permintaan dari luar game.</small>
+          </div>
+        </div>
+        <div class="localized" data-key="children" data-label="Privasi anak" data-help="Jika berlaku, jelaskan target usia, perlakuan terhadap data anak, dan cara orang tua menghubungi developer."></div>
+      </div>
+    </section>
+  </form>
+  <aside class="card preview" aria-labelledby="preview-title">
+    <div class="preview-top">
+      <h2 id="preview-title">Pratinjau kebijakan</h2>
+      <span class="pill" id="status">Draf</span>
+    </div>
+    <div class="paper-wrap"><div class="paper" id="preview" tabindex="0" aria-label="Isi pratinjau"></div></div>
+    <div class="preview-footer">
+      <div class="actions">
+        <button class="button primary" id="download" type="button">Unduh HTML</button>
+        <button class="button" id="copy" type="button">Salin teks</button>
+      </div>
+      <span class="filename">Nama file <code id="filename">privacy-policy.html</code></span>
+      <p class="notice" id="notice" role="status"></p>
+    </div>
+  </aside>
+  <details class="footer" id="panduan">
+    <summary>Cara menerbitkan kebijakan lewat GitHub Pages</summary>
+    <ol>
+      <li>Unduh HTML, lalu tambahkan ke folder <code>policies/</code> di repositori generator yang baru dan publik.</li>
+      <li>Di GitHub, pilih <strong>Settings › Pages › Deploy from a branch</strong>. Pilih cabang <code>main</code>, folder <code>/(root)</code>, lalu simpan.</li>
+      <li>Buka <code>https://USERNAME.github.io/NAMA-REPO/policies/NAMA-FILE.html</code> tanpa login. Gunakan URL halaman kebijakan itu di Play Console dan dari dalam game.</li>
+    </ol>
+    <p class="sources">Cocokkan isi kebijakan dengan praktik game, SDK, dan jawaban Data safety. Baca <a href="https://support.google.com/googleplay/android-developer/answer/10144311" target="_blank" rel="noopener noreferrer">aturan Google Play</a> dan <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noopener noreferrer">panduan GitHub Pages</a>.</p>
+  </details>
+</main>
+<script>
+"use strict";
+
+const form = document.querySelector("#policy-form");
+const inputs = form.elements;
+const preview = document.querySelector("#preview");
+const status = document.querySelector("#status");
+const notice = document.querySelector("#notice");
+const filename = document.querySelector("#filename");
+const localized = [...form.querySelectorAll(".localized")];
+const languageNames = { en: "English", id: "Bahasa Indonesia" };
+
+const copy = {
+  en: {
+    title: "Privacy Policy",
+    effective: "Effective date",
+    package: "Android package",
+    app: "Game name",
+    developer: "Developer name",
+    intro: (name, developer) => developer + " publishes " + name + " for Android. This Privacy Policy describes how user data is handled in connection with the game.",
+    dataTitle: "Data access, collection, and use",
+    noData: "The game does not access, collect, transmit, or share personal or sensitive user data.",
+    localData: "The game processes the following user data on the device. The game does not send this data off the device or share it with third parties.",
+    progress: "The game saves progress or preferences on your device so they can be restored when you play again.",
+    sharingTitle: "Data sharing and third-party services",
+    noShare: "We do not share the user data described above with third parties.",
+    securityTitle: "Data security",
+    retentionTitle: "Data retention and deletion",
+    deletionTitle: "Account deletion",
+    deletionLink: "Request account and data deletion online",
+    childrenTitle: "Children’s privacy",
+    contactTitle: "Privacy contact",
+    contactText: "For privacy questions or requests, contact",
+    datePending: "Set the effective date.",
+    dataPending: "Choose how the game handles user data.",
+    securityPending: "Describe the safeguards in use.",
+    retentionPending: "Describe retention and deletion.",
+    emailPending: "Enter an email address for privacy inquiries."
+  },
+  id: {
+    title: "Kebijakan Privasi",
+    effective: "Berlaku sejak",
+    package: "Paket Android",
+    app: "Nama game",
+    developer: "Nama developer",
+    intro: (name, developer) => developer + " menerbitkan " + name + " untuk Android. Kebijakan Privasi ini menjelaskan bagaimana data pengguna ditangani sehubungan dengan game tersebut.",
+    dataTitle: "Akses, pengumpulan, dan penggunaan data",
+    noData: "Game ini tidak mengakses, mengumpulkan, mengirim, atau membagikan data pribadi maupun data sensitif pengguna.",
+    localData: "Game memproses data pengguna berikut pada perangkat. Game tidak mengirim data ini keluar dari perangkat atau membagikannya kepada pihak ketiga.",
+    progress: "Game menyimpan progres atau pengaturan di perangkat Anda agar dapat digunakan kembali saat Anda bermain.",
+    sharingTitle: "Berbagi data dan layanan pihak ketiga",
+    noShare: "Kami tidak membagikan data pengguna yang dijelaskan di atas kepada pihak ketiga.",
+    securityTitle: "Pengamanan data",
+    retentionTitle: "Retensi dan penghapusan data",
+    deletionTitle: "Penghapusan akun",
+    deletionLink: "Ajukan penghapusan akun dan data secara online",
+    childrenTitle: "Privasi anak",
+    contactTitle: "Kontak privasi",
+    contactText: "Untuk pertanyaan atau permintaan terkait privasi, hubungi",
+    datePending: "Tentukan tanggal berlaku.",
+    dataPending: "Pilih cara game menangani data pengguna.",
+    securityPending: "Jelaskan pengamanan data yang digunakan.",
+    retentionPending: "Jelaskan retensi dan penghapusan data.",
+    emailPending: "Isi alamat email untuk pertanyaan privasi."
+  }
+};
+
+for (const group of localized) {
+  const { key, label, help } = group.dataset;
+  const hint = document.createElement("small");
+  hint.className = "hint";
+  hint.id = key + "-hint";
+  hint.textContent = help;
+
+  for (const lang of Object.keys(languageNames)) {
+    const row = document.createElement("div");
+    row.className = "lang-row";
+    row.dataset.lang = lang;
+
+    const title = document.createElement("label");
+    title.htmlFor = key + "-" + lang;
+    title.textContent = label;
+    if (!group.hasAttribute("data-needed")) {
+      const optional = document.createElement("span");
+      optional.className = "optional";
+      optional.textContent = " opsional";
+      title.append(optional);
+    }
+
+    const field = document.createElement("textarea");
+    field.id = title.htmlFor;
+    field.name = key + "_" + lang;
+    field.lang = lang;
+    field.maxLength = 3000;
+    field.rows = 2;
+    field.setAttribute("aria-describedby", hint.id);
+    row.append(title, field);
+    group.append(row);
+  }
+  group.append(hint);
+}
+
+const today = new Date();
+const localDate = [today.getFullYear(), today.getMonth() + 1, today.getDate()].map((part, i) => String(part).padStart(i === 0 ? 4 : 2, "0")).join("-");
+inputs.effective.value = localDate;
+
+function setVisible(id, show) {
+  document.getElementById(id).hidden = !show;
+}
+
+function getText(name) {
+  return inputs.namedItem(name).value.trim();
+}
+
+function escapeHTML(text) {
+  const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  return text.replace(/[&<>"']/g, character => entities[character]);
+}
+
+function httpsURL(text) {
+  try {
+    const url = new URL(text);
+    return url.protocol === "https:" && !url.username && !url.password ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
+function readProviders(text) {
+  const items = [];
+  for (const row of text.split(/\r?\n/).map(line => line.trim()).filter(Boolean)) {
+    const parts = row.split("|");
+    const label = parts[0].trim();
+    const href = parts.length === 2 ? httpsURL(parts[1].trim()) : "";
+    if (!label || !href) return null;
+    items.push({ label, href });
+  }
+  return items;
+}
+
+function syncFields(language) {
+  const handling = getText("handling");
+  const online = handling === "online";
+  const sharing = online && getText("sharing") === "yes";
+  setVisible("data-details", handling === "local" || online);
+  setVisible("sharing-details", online);
+  setVisible("recipient-details", sharing);
+  setVisible("account-details", inputs.accounts.checked);
+  inputs.sharing.required = online;
+  inputs.deletionUrl.required = inputs.accounts.checked;
+
+  for (const group of localized) {
+    for (const row of group.querySelectorAll(".lang-row")) {
+      const lang = row.dataset.lang;
+      row.hidden = language !== "both" && language !== lang;
+      const field = row.querySelector("textarea");
+      const label = row.querySelector("label");
+      const translatedLabel = group.dataset.label + " · " + languageNames[lang];
+      label.firstChild.textContent = language === "both" ? translatedLabel : group.dataset.label;
+      label.toggleAttribute("data-translation", language === "both");
+      field.required = group.hasAttribute("data-needed") && !row.closest("[hidden]");
+    }
+  }
+
+  const providers = sharing ? readProviders(getText("providers")) : [];
+  for (const field of form.querySelectorAll("input, textarea, select")) {
+    field.disabled = Boolean(field.closest("[hidden]"));
+    field.setCustomValidity("");
+    if (field.required && field.value && !field.value.trim()) field.setCustomValidity("Isi kolom ini.");
+  }
+  if (providers === null) inputs.providers.setCustomValidity("Gunakan format Nama layanan | https://… pada setiap baris.");
+  if (inputs.accounts.checked && inputs.deletionUrl.value && !httpsURL(getText("deletionUrl"))) {
+    inputs.deletionUrl.setCustomValidity("Masukkan URL publik yang diawali https://.");
+  }
+  return providers || [];
+}
+
+function getData() {
+  const language = inputs.language.value;
+  const providers = syncFields(language);
+  const details = {};
+  for (const group of localized) {
+    const key = group.dataset.key;
+    details[key] = {};
+    for (const lang of Object.keys(languageNames)) {
+      const field = inputs.namedItem(key + "_" + lang);
+      details[key][lang] = field.disabled ? "" : field.value.trim();
+    }
+  }
+
+  return {
+    languages: language === "both" ? ["en", "id"] : [language],
+    game: getText("game"),
+    developer: getText("developer"),
+    email: inputs.email.validity.valid ? getText("email") : "",
+    packageID: inputs.packageID.validity.valid ? getText("packageID") : "",
+    effective: inputs.effective.validity.valid ? getText("effective") : "",
+    handling: getText("handling"),
+    sharing: inputs.sharing.disabled ? "" : getText("sharing"),
+    progress: inputs.progress.checked,
+    accounts: inputs.accounts.checked,
+    deletionURL: inputs.accounts.checked ? httpsURL(getText("deletionUrl")) : "",
+    providers,
+    details,
+    complete: Array.from(inputs).every(field => !field.willValidate || field.validity.valid)
+  };
+}
+
+function buildPolicy(data, lang) {
+  const text = copy[lang];
+  const details = Object.fromEntries(Object.entries(data.details).map(([key, value]) => [key, value[lang]]));
+  const date = data.effective ? new Intl.DateTimeFormat(lang, { dateStyle: "long", timeZone: "UTC" }).format(new Date(data.effective + "T00:00:00Z")) : "";
+  const meta = [date ? text.effective + " · " + date : text.datePending];
+  if (data.packageID) meta.push(text.package + " · " + data.packageID);
+
+  const game = data.game || "[" + text.app + "]";
+  const developer = data.developer || "[" + text.developer + "]";
+  const dataLines = [];
+  if (data.handling === "none") dataLines.push(text.noData);
+  if (data.handling === "local") dataLines.push(text.localData);
+  if (details.data) dataLines.push(details.data);
+  if (data.progress) dataLines.push(text.progress);
+
+  const sections = [{ heading: text.dataTitle, lines: dataLines, placeholder: text.dataPending }];
+  if (data.sharing === "no") sections.push({ heading: text.sharingTitle, lines: [text.noShare] });
+  if (data.sharing === "yes") sections.push({ heading: text.sharingTitle, lines: [details.recipients], links: data.providers });
+  sections.push(
+    { heading: text.securityTitle, lines: [details.security], placeholder: text.securityPending },
+    { heading: text.retentionTitle, lines: [details.retention], placeholder: text.retentionPending }
+  );
+  if (data.accounts) {
+    sections.push({
+      heading: text.deletionTitle,
+      lines: [details.deletion],
+      links: data.deletionURL ? [{ label: text.deletionLink, href: data.deletionURL }] : []
+    });
+  }
+  if (details.children) sections.push({ heading: text.childrenTitle, lines: [details.children] });
+  sections.push({
+    heading: text.contactTitle,
+    lines: [data.email ? text.contactText + " " + data.email + "." : ""],
+    placeholder: text.emailPending
+  });
+
+  return { lang, title: text.title, meta, intro: text.intro(game, developer), sections, contact: data.email };
+}
+
+function renderArticle(policy) {
+  const sections = policy.sections.map(section => {
+    const paragraphs = section.lines.filter(Boolean);
+    const contents = paragraphs.map(line => {
+      if (section.heading === copy[policy.lang].contactTitle && policy.contact) {
+        const email = escapeHTML(policy.contact);
+        const mailto = encodeURIComponent(policy.contact).replace(/%40/g, "@");
+        return "<p>" + escapeHTML(copy[policy.lang].contactText) + ' <a href="mailto:' + mailto + '">' + email + "</a>.</p>";
+      }
+      return "<p>" + escapeHTML(line) + "</p>";
+    });
+    if (section.links?.length) {
+      const links = section.links.map(link => '<li><a href="' + escapeHTML(link.href) + '">' + escapeHTML(link.label) + "</a></li>");
+      contents.push("<ul>" + links.join("") + "</ul>");
+    }
+    if (!contents.length && section.placeholder) contents.push('<p class="missing">' + escapeHTML(section.placeholder) + "</p>");
+    return contents.length ? "<section><h3>" + escapeHTML(section.heading) + "</h3>" + contents.join("") + "</section>" : "";
+  });
+
+  return '<article class="policy" lang="' + policy.lang + '"><h2>' + escapeHTML(policy.title) + '</h2><p class="meta">' +
+    policy.meta.map(escapeHTML).join("<br>") + "</p><p>" + escapeHTML(policy.intro) + "</p>" + sections.join("") + "</article>";
+}
+
+function fileNameFor(data) {
+  const raw = data.game || data.packageID;
+  const slug = raw.normalize("NFKD").replace(/\p{Mark}/gu, "").toLowerCase()
+    .replace(/[^\p{Letter}\p{Number}]+/gu, "-").replace(/^-+|-+$/g, "");
+  return (Array.from(slug).slice(0, 70).join("").replace(/-$/, "") || "privacy-policy") + ".html";
+}
+
+function updatePreview() {
+  const data = getData();
+  const policies = data.languages.map(lang => buildPolicy(data, lang));
+  status.textContent = data.complete ? "Siap diunduh" : "Draf";
+  status.dataset.ready = String(data.complete);
+  filename.textContent = fileNameFor(data);
+  preview.innerHTML = policies.map(renderArticle).join("");
+  return { data, policies };
+}
+
+function exportPage(data, policies) {
+  const language = policies[0].lang;
+  const title = policies.map(policy => policy.title).join(" / ") + " · " + data.game;
+  return '<!doctype html>\n<html lang="' + language + '">\n<head>\n<meta charset="utf-8">\n' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1">\n' +
+    '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">\n' +
+    "<title>" + escapeHTML(title) + "</title>\n<style>\n" +
+    ":root{color-scheme:light;color:#201a33;background:#f5f4fa;font:100%/1.65 system-ui,sans-serif}" +
+    "*{box-sizing:border-box}body{margin:0}main{max-width:52rem;margin:0 auto;padding:clamp(1rem,4vw,2.5rem)}" +
+    "h1{margin:0 0 .85rem;font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.2;overflow-wrap:anywhere;letter-spacing:-.04em}" +
+    ".policy{background:#fff;border:1px solid #dedbe9;border-radius:.85rem;padding:clamp(1rem,4vw,2rem);overflow-wrap:anywhere}" +
+    ".policy+.policy{margin-top:1rem}h2,h3{line-height:1.3;margin:0 0 .5rem}h2{font-size:1.65rem}h3{font-size:1.12rem;margin-top:1.25rem}" +
+    "p{margin:.4rem 0;white-space:pre-line}.meta{color:#5c5870;font-size:.91rem;margin-bottom:.9rem}a{color:#4934a6;text-underline-offset:.17em}ul{padding-left:1.4rem}" +
+    "@media print{.policy{border:0;padding:0}main{max-width:none;padding:0}}\n" +
+    "</style>\n</head>\n<body><main><h1>" + escapeHTML(data.game) + "</h1>" + policies.map(renderArticle).join("\n") + "</main><" + "/body>\n</html>\n";
+}
+
+function exportText(data, policies) {
+  return policies.map(policy => {
+    const sections = policy.sections.map(section => {
+      const links = (section.links || []).map(link => link.label + " (" + link.href + ")");
+      return [section.heading, ...section.lines.filter(Boolean), ...links].join("\n");
+    });
+    return [policy.title + " · " + data.game, policy.meta.join("\n"), policy.intro, ...sections].join("\n\n");
+  }).join("\n\n---\n\n");
+}
+
+function showNotice(message, error = false) {
+  notice.textContent = message;
+  notice.dataset.error = String(error);
+}
+
+function validatedPolicy() {
+  const result = updatePreview();
+  if (result.data.complete) return result;
+  form.classList.add("was-validated");
+  showNotice("Lengkapi kolom yang diperlukan sebelum mengekspor.", true);
+  form.reportValidity();
+  return null;
+}
+
+document.querySelector("#download").addEventListener("click", () => {
+  const result = validatedPolicy();
+  if (!result) return;
+  const { data, policies } = result;
+  const file = fileNameFor(data);
+  const url = URL.createObjectURL(new Blob([exportPage(data, policies)], { type: "text/html;charset=utf-8" }));
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = file;
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+  showNotice(file + " telah disiapkan untuk diunduh.");
+});
+
+async function copyText(text) {
+  try {
+    if (navigator.clipboard) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // Some browsers restrict Clipboard API access for files opened locally.
+  }
+  const lastFocus = document.activeElement;
+  const scratch = document.createElement("textarea");
+  scratch.value = text;
+  scratch.setAttribute("readonly", "");
+  scratch.style.cssText = "position:fixed;left:-9999px;top:0";
+  document.body.append(scratch);
+  scratch.select();
+  try {
+    return document.execCommand("copy");
+  } catch {
+    return false;
+  } finally {
+    scratch.remove();
+    lastFocus?.focus();
+  }
+}
+
+document.querySelector("#copy").addEventListener("click", async () => {
+  const result = validatedPolicy();
+  if (!result) return;
+  const copied = await copyText(exportText(result.data, result.policies));
+  showNotice(copied ? "Teks kebijakan berhasil disalin." : "Salin langsung dari pratinjau atau unduh HTML.", !copied);
+});
+
+form.addEventListener("submit", event => event.preventDefault());
+form.addEventListener("input", () => {
+  updatePreview();
+  showNotice("");
+});
+document.querySelector("#guide-link").addEventListener("click", () => {
+  document.querySelector("#panduan").open = true;
+});
+
+updatePreview();
+</script>
+</body>
+</html>
